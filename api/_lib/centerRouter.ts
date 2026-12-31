@@ -14,6 +14,7 @@ import patientContracts from './centerHandlers/patient-contracts.js'
 import patientRecognitions from './centerHandlers/patient-recognitions.js'
 import patientRates from './centerHandlers/patient-rates.js'
 import patientMemos from './centerHandlers/patient-memos.js'
+import patientAssessments from './centerHandlers/patient-assessments.js'
 import workerMemos from './centerHandlers/worker-memos.js'
 import weekReviews from './centerHandlers/week-reviews.js'
 import { sendJson } from './http.js'
@@ -34,6 +35,7 @@ export async function handleCenterRequest(req: IncomingMessage, res: ServerRespo
     case 'patient-contracts': return patientContracts(req, res)
     case 'worker-memos': return workerMemos(req, res)
     case 'patient-memos': return patientMemos(req, res)
+    case 'patient-assessments': return patientAssessments(req, res)
     case 'week-reviews': return weekReviews(req, res)
     case 'patient-rates': return patientRates(req, res)
     case 'patient-recognitions': return patientRecognitions(req, res)
